@@ -1,0 +1,2 @@
+# program-latihan
+INI ADALAH PROJECT PERTAMA SAYA
