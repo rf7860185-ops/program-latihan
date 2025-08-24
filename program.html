@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lari 6 Minggu | Turun 5kg</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --text: #333;
+      --accent: #e74c3c;
+      --secondary: #27ae60;
+      --border: #ddd;
+      --shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .dark-mode {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --text: #f1f1f1;
+      --border: #444;
+      --shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: all 0.3s ease;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--accent), #c0392b);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+    }
+
+    h1 {
+      font-size: 1.8em;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-weight: 400;
+      opacity: 0.9;
+      font-size: 1em;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      cursor: pointer;
+    }
+
+    .content {
+      padding: 25px;
+    }
+
+    h2 {
+      color: var(--accent);
+      font-size: 1.3em;
+      margin: 25px 0 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: "📅";
+      font-size: 1.2em;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .workout-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      background: var(--bg);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+
+    .workout-item:hover {
+      transform: translateX(5px);
+    }
+
+    .workout-item input[type="checkbox"] {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--accent);
+      border-radius: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .workout-item input[type="checkbox"]::after {
+      content: "✓";
+      color: white;
+      font-size: 14px;
+      opacity: 0;
+      font-weight: bold;
+    }
+
+    .workout-item input[type="checkbox"]:checked {
+      background: var(--accent);
+    }
+
+    .workout-item input[type="checkbox"]:checked::after {
+      opacity: 1;
+    }
+
+    .workout-item label {
+      margin-left: 12px;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .meal {
+      background: linear-gradient(135deg, #a8e6cf, #dcedc1);
+      color: #2e7d32;
+      padding: 12px 15px;
+      border-radius: 12px;
+      margin: 10px 0;
+      font-weight: 500;
+    }
+
+    .progress-section {
+      text-align: center;
+      margin: 30px 0;
+      padding: 20px;
+      background: var(--bg);
+      border-radius: 16px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #ddd;
+      border-radius: 6px;
+      margin: 15px 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #27ae60, #2ecc71);
+      border-radius: 6px;
+      transition: width 0.5s ease;
+    }
+
+    .btn {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--text);
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 20px;
+      }
+      h1 {
+        font-size: 1.5em;
+      }
+      .content {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" id="themeToggle">🌙</button>
+
+  <div class="container">
+    <header>
+      <h1>🏃‍♂️ Lari & Diet 6 Minggu</h1>
+      <p class="subtitle">Turun 5kg • 25 Agustus – 5 Oktober</p>
+    </header>
+
+    <div class="content">
+
+      <!-- Progress Bar -->
+      <div class="progress-section">
+        <h2>📊 Progres Kamu</h2>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p><small><span id="progressText">0 dari 21 aktivitas selesai</span></small></p>
+      </div>
+
+      <!-- Weight Tracker -->
+      <h2>⚖️ Catat Berat Badan</h2>
+      <p>
+        <label>Awal (25 Agustus):</label>
+        <input type="number" id="weight-start" step="0.1" placeholder="kg" style="width:80px; padding:6px; margin:5px;">
+        kg
+      </p>
+      <p>
+        <label>Sekarang:</label>
+        <input type="number" id="weight-current" step="0.1" placeholder="kg" style="width:80px; padding:6px; margin:5px;">
+        kg
+        <button class="btn" onclick="saveWeight()">Simpan</button>
+      </p>
+      <p id="weight-result" style="font-weight:600; color:var(--secondary);"></p>
+
+      <!-- Week 1-2 -->
+      <h2>Minggu 1–2 (25 Agustus – 7 September)</h2>
+      <ul>
+        <li class="workout-item">
+          <input type="checkbox" id="w1-mon" onchange="saveCheck('w1-mon')">
+          <label for="w1-mon">Senin: Jogging 4–5 km + bodyweight ringan</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w1-tue" onchange="saveCheck('w1-tue')">
+          <label for="w1-tue">Selasa: Active rest (jalan + stretching)</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w1-wed" onchange="saveCheck('w1-wed')">
+          <label for="w1-wed">Rabu: Jogging 5 km (easy pace)</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w1-thu" onchange="saveCheck('w1-thu')">
+          <label for="w1-thu">Kamis: Interval (8×30" cepat + 1 menit jalan)</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w1-fri" onchange="saveCheck('w1-fri')">
+          <label for="w1-fri">Jumat: Active rest</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w1-sat" onchange="saveCheck('w1-sat')">
+          <label for="w1-sat">Sabtu: Long run 6–8 km</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w1-sun" onchange="saveCheck('w1-sun')">
+          <label for="w1-sun">Minggu: Jogging 4 km + core workout</label>
+        </li>
+      </ul>
+
+      <!-- Week 3-4 -->
+      <h2>Minggu 3–4 (8 – 21 September)</h2>
+      <ul>
+        <li class="workout-item">
+          <input type="checkbox" id="w2-mon" onchange="saveCheck('w2-mon')">
+          <label for="w2-mon">Senin: Jogging 5 km + strength</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w2-tue" onchange="saveCheck('w2-tue')">
+          <label for="w2-tue">Selasa: Active rest (6.000–8.000 langkah)</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w2-wed" onchange="saveCheck('w2-wed')">
+          <label for="w2-wed">Rabu: Jogging 6 km (easy pace)</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w2-thu" onchange="saveCheck('w2-thu')">
+          <label for="w2-thu">Kamis: Interval (10×30" cepat + 1 menit jalan)</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w2-fri" onchange="saveCheck('w2-fri')">
+          <label for="w2-fri">Jumat: Active rest</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w2-sat" onchange="saveCheck('w2-sat')">
+          <label for="w2-sat">Sabtu: Long run 8–10 km</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w2-sun" onchange="saveCheck('w2-sun')">
+          <label for="w2-sun">Minggu: Jogging 5 km + core (4 set)</label>
+        </li>
+      </ul>
+
+      <!-- Week 5-6 -->
+      <h2>Minggu 5–6 (22 September – 5 Oktober)</h2>
+      <ul>
+        <li class="workout-item">
+          <input type="checkbox" id="w3-mon" onchange="saveCheck('w3-mon')">
+          <label for="w3-mon">Senin: Jogging 6 km + strength intensif</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w3-tue" onchange="saveCheck('w3-tue')">
+          <label for="w3-tue">Selasa: Active rest (8.000–10.000 langkah)</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w3-wed" onchange="saveCheck('w3-wed')">
+          <label for="w3-wed">Rabu: Jogging 6–7 km (stabil)</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w3-thu" onchange="saveCheck('w3-thu')">
+          <label for="w3-thu">Kamis: Interval (12×30" cepat)</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w3-fri" onchange="saveCheck('w3-fri')">
+          <label for="w3-fri">Jumat: Active rest</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w3-sat" onchange="saveCheck('w3-sat')">
+          <label for="w3-sat">Sabtu: Long run 10–12 km</label>
+        </li>
+        <li class="workout-item">
+          <input type="checkbox" id="w3-sun" onchange="saveCheck('w3-sun')">
+          <label for="w3-sun">Minggu: Jogging 5–6 km + core maksimal</label>
+        </li>
+      </ul>
+
+      <!-- Diet Plan -->
+      <h2>🍽️ Menu Harian (~1.800 kkal)</h2>
+      <div class="meal">🍳 Sarapan: Nasi merah + telur/ayam + sayur</div>
+      <div class="meal">🍎 Snack: Buah/alpukat/yogurt</div>
+      <div class="meal">🍛 Makan Siang: Nasi merah + ayam/tempe + sayur</div>
+      <div class="meal">🍗 Makan Malam: Protein + sayur + karbo sedang</div>
+
+    </div>
+
+    <div class="footer">
+      🔥 <strong>Semangat! Kamu pasti bisa!</strong><br>
+      Aplikasi ini menyimpan progres di HP kamu.<br>
+      © 2025 | Lari & Diet 6 Minggu
+    </div>
+  </div>
+
+  <script>
+    // Toggle Dark Mode
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      themeToggle.textContent = body.classList.contains('dark-mode') ? '☀️' : '🌙';
+      localStorage.setItem('darkMode', body.classList.contains('dark-mode'));
+    });
+
+    // Muat dark mode dari localStorage
+    if (localStorage.getItem('darkMode') === 'true') {
+      body.classList.add('dark-mode');
+      themeToggle.textContent = '☀️';
+    }
+
+    // Simpan checklist
+    function saveCheck(id) {
+      const checked = document.getElementById(id).checked;
+      localStorage.setItem(id, checked);
+      updateLabel(id, checked);
+      updateProgress();
+    }
+
+    // Update tampilan label
+    function updateLabel(id, checked) {
+      const label = document.querySelector(`label[for="${id}"]`);
+      if (checked) {
+        label.classList.add('completed');
+      } else {
+        label.classList.remove('completed');
+      }
+    }
+
+    // Muat semua checklist
+    function loadChecks() {
+      let completed = 0;
+      const total = 21;
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        const saved = localStorage.getItem(cb.id);
+        if (saved === 'true') {
+          cb.checked = true;
+          completed++;
+          updateLabel(cb.id, true);
+        }
+      });
+      updateProgress(completed, total);
+    }
+
+    // Update progress bar
+    function updateProgress(completed = null, total = 21) {
+      if (completed === null) {
+        completed = document.querySelectorAll('input[type="checkbox"]:checked').length;
+      }
+      const percent = (completed / total) * 100;
+      document.getElementById('progressFill').style.width = percent + '%';
+      document.getElementById('progressText').textContent = `${completed} dari ${total} aktivitas selesai`;
+    }
+
+    // Simpan berat badan
+    function saveWeight() {
+      const start = document.getElementById('weight-start').value;
+      const current = document.getElementById('weight-current').value;
+      if (start && current) {
+        const loss = (start - current).toFixed(1);
+        document.getElementById('weight-result').innerHTML = 
+          loss > 0 ? 
+          `<strong>🎉 Kamu turun ${loss} kg! Terus semangat!</strong>` :
+          `<strong>💪 Sudah mulai! Tetap konsisten!</strong>`;
+        localStorage.setItem('weight-start', start);
+        localStorage.setItem('weight-current', current);
+      }
+    }
+
+    // Muat data saat halaman dibuka
+    window.onload = function() {
+      loadChecks();
+      const savedStart = localStorage.getItem('weight-start');
+      const savedCurrent = localStorage.getItem('weight-current');
+      if (savedStart) document.getElementById('weight-start').value = savedStart;
+      if (savedCurrent) document.getElementById('weight-current').value = savedCurrent;
+    };
+  </script>
+
+</body>
